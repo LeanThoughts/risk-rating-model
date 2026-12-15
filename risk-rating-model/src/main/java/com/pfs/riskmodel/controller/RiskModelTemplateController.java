@@ -2,6 +2,7 @@ package com.pfs.riskmodel.controller;
 
 import com.pfs.riskmodel.client.LMSEnquiryClient;
 import com.pfs.riskmodel.config.ApiController;
+import com.pfs.riskmodel.config.EntraAccessToken;
 import com.pfs.riskmodel.domain.*;
 import com.pfs.riskmodel.dto.*;
 import com.pfs.riskmodel.excel.RiskEvaluationReportExcelGen;
@@ -21,15 +22,12 @@ import org.dozer.DozerBeanMapper;
 import org.joda.time.DateTime;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.oauth2.provider.OAuth2Authentication;
-import org.springframework.security.oauth2.provider.authentication.OAuth2AuthenticationDetails;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 // import javax.xml.ws.http.HTTPException;
 import java.io.IOException;
-import java.security.Principal;
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -95,6 +93,8 @@ public class RiskModelTemplateController {
 
     private final LMSEnquiryClient lmsEnquiryClient;
 
+    private final EntraAccessToken entraAccessToken;
+
 
     //-----------------------------------------------------------------------------------------------------------------
     //                              RISK MODEL - VALUATIONS
@@ -117,7 +117,7 @@ public class RiskModelTemplateController {
 //        ResponseEntity<LoanApplicationResource> loanApplicationResourceResponseEntity;
 //        try {
 //            loanApplicationResourceResponseEntity
-//                    = lmsEnquiryClient.getEnquiryByLoanNumber(loanNumberResource, getAuthorizationBearer(request.getUserPrincipal()));
+//                    = lmsEnquiryClient.getEnquiryByLoanNumber(loanNumberResource, entraAccessToken.bearer(request));
 //        } catch (  HTTPException httpException) {
 //            System.out.println("HTTP Exception -> Get Loan by Loan Number:" + loanNumberResource.getLoanNumber() + ": " + httpException.getMessage() );
 //            return null;
@@ -250,7 +250,7 @@ public class RiskModelTemplateController {
 
 
 
-        ResponseEntity<List<LoanApplicationResource>> resources = lmsEnquiryClient.searchEnquiries(resource, getAuthorizationBearer(request.getUserPrincipal()));
+        ResponseEntity<List<LoanApplicationResource>> resources = lmsEnquiryClient.searchEnquiries(resource, entraAccessToken.bearer(request));
         List<LoanApplicationResource> loanApplicationResourceList = resources.getBody();
         List<LoanApplication> loanApplicationList = new ArrayList<>();
 
@@ -321,7 +321,7 @@ public class RiskModelTemplateController {
 
 
 
-        ResponseEntity<List<LoanApplicationResource>> resources = lmsEnquiryClient.searchEnquiries(resource, getAuthorizationBearer(request.getUserPrincipal()));
+        ResponseEntity<List<LoanApplicationResource>> resources = lmsEnquiryClient.searchEnquiries(resource, entraAccessToken.bearer(request));
         List<LoanApplicationResource> loanApplicationResourceList = resources.getBody();
         List<LoanApplication> loanApplicationList = new ArrayList<>();
 
@@ -532,11 +532,6 @@ public class RiskModelTemplateController {
 
     }
 
-
-    public String getAuthorizationBearer(Principal user) {
-        OAuth2AuthenticationDetails details = (OAuth2AuthenticationDetails) ((OAuth2Authentication) user).getDetails();
-        return "Bearer " + details.getTokenValue();
-    }
 
     //-----------------------------------------------------------------------------------------------------------------
     //                              DTO-> DOMAIN -> DTO Mappers

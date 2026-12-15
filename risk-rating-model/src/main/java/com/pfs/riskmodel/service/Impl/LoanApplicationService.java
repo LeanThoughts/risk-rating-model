@@ -7,14 +7,12 @@ import com.pfs.riskmodel.service.IWelcomeService;
 import feign.FeignException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cloud.openfeign.EnableFeignClients;
+import com.pfs.riskmodel.config.EntraAccessToken;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.oauth2.provider.OAuth2Authentication;
-import org.springframework.security.oauth2.provider.authentication.OAuth2AuthenticationDetails;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
 
 import javax.servlet.http.HttpServletRequest;
-import javax.xml.ws.http.HTTPException;
 
 @Service
 @EnableFeignClients
@@ -26,12 +24,14 @@ public class LoanApplicationService implements ILoanApplicationService {
     @Autowired
     LMSEnquiryClient lmsEnquiryClient;
 
+    @Autowired
+    EntraAccessToken entraAccessToken;
+
 
 
 
     private String getAuthorizationBearer() {
-        OAuth2AuthenticationDetails details = (OAuth2AuthenticationDetails) ((OAuth2Authentication) request.getUserPrincipal()).getDetails();
-        return "Bearer " + details.getTokenValue();
+        return entraAccessToken.bearer(request);
     }
 
     @Override
@@ -45,9 +45,6 @@ public class LoanApplicationService implements ILoanApplicationService {
 
         try {
             responseEntity =  lmsEnquiryClient.getLoanAppById(enquiryIdAsLong, getAuthorizationBearer());
-        } catch (  HTTPException httpException) {
-            System.out.println("HTTP Exception -> Get Loan by Enquiry Id:" + enquiryId + ": " + httpException.getMessage() );
-            return null;
         } catch (FeignException feignException) {
             System.out.println("Feign Exception -> Get Loan by Enquiry Id:" + enquiryId  +": " +  feignException.getMessage() );
             return null;
@@ -70,9 +67,6 @@ public class LoanApplicationService implements ILoanApplicationService {
         try {
             loanApplicationResponseEntity = lmsEnquiryClient.getLoanApp(loanNumberResource, getAuthorizationBearer());
             loanApplication = loanApplicationResponseEntity.getBody();
-        } catch (  HTTPException httpException) {
-            System.out.println("HTTP Exception -> Get Loan by Loan Number:" + loanNumber + ": " + httpException.getMessage() );
-            return null;
         } catch (FeignException feignException) {
             System.out.println("Feign Exception -> Get Loan by Loan Number:" + loanNumber  +": " +  feignException.getMessage() );
             return null;

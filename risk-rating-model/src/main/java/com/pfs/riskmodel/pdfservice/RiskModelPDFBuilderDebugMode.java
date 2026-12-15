@@ -3,6 +3,7 @@ package com.pfs.riskmodel.pdfservice;
 import com.itextpdf.text.*;
 import com.itextpdf.text.pdf.PdfWriter;
 import com.pfs.riskmodel.client.LMSEnquiryClient;
+import com.pfs.riskmodel.config.EntraAccessToken;
 import com.pfs.riskmodel.domain.RiskComponent;
 import com.pfs.riskmodel.domain.RiskModelTemplate;
 import com.pfs.riskmodel.domain.RiskType;
@@ -15,12 +16,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.activiti.engine.task.Task;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.oauth2.provider.OAuth2Authentication;
-import org.springframework.security.oauth2.provider.authentication.OAuth2AuthenticationDetails;
 import org.springframework.stereotype.Service;
 
 import java.io.ByteArrayOutputStream;
-import java.security.Principal;
 
 import javax.servlet.http.HttpServletRequest;
 
@@ -39,9 +37,11 @@ public class RiskModelPDFBuilderDebugMode  {
     @Autowired
     LMSEnquiryClient lmsEnquiryClient;
 
+    @Autowired
+    EntraAccessToken entraAccessToken;
+
     private String getAuthorizationBearer() {
-        OAuth2AuthenticationDetails details = (OAuth2AuthenticationDetails) ((OAuth2Authentication) request.getUserPrincipal()).getDetails();
-        return "Bearer " + details.getTokenValue();
+        return entraAccessToken.bearer(request);
     }
 
 

@@ -1,6 +1,7 @@
 package com.pfs.riskmodel.service.Impl;
 
 import com.pfs.riskmodel.client.LMSEnquiryClient;
+import com.pfs.riskmodel.config.EntraAccessToken;
 import com.pfs.riskmodel.resource.EmailId;
 import com.pfs.riskmodel.resource.User;
 import com.pfs.riskmodel.service.IWelcomeService;
@@ -8,12 +9,9 @@ import feign.FeignException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.oauth2.provider.OAuth2Authentication;
-import org.springframework.security.oauth2.provider.authentication.OAuth2AuthenticationDetails;
 import org.springframework.stereotype.Service;
 
 import javax.servlet.http.HttpServletRequest;
-import javax.xml.ws.http.HTTPException;
 @Slf4j
 @Service
 public class WelcomeService implements IWelcomeService {
@@ -23,6 +21,9 @@ public class WelcomeService implements IWelcomeService {
 
     @Autowired
     LMSEnquiryClient lmsEnquiryClient;
+
+    @Autowired
+    EntraAccessToken entraAccessToken;
 
     @Override
     public User     getUser() {
@@ -37,9 +38,6 @@ public class WelcomeService implements IWelcomeService {
 
         try {
             user = lmsEnquiryClient.getUserByEmail(emailId, getAuthorizationBearer());
-        } catch ( HTTPException httpException) {
-            System.out.println("HTTP Exception -> Get User By Email:" +emailId.getEmailId() + ": " + httpException.getMessage() );
-            return null;
         } catch (FeignException feignException) {
             System.out.println("Feign Exception -> Get User By Email:" + emailId.getEmailId() +": " +  feignException.getMessage() );
             return null;
@@ -51,7 +49,6 @@ public class WelcomeService implements IWelcomeService {
 
 
     private String getAuthorizationBearer() {
-        OAuth2AuthenticationDetails details = (OAuth2AuthenticationDetails) ((OAuth2Authentication) request.getUserPrincipal()).getDetails();
-        return "Bearer " + details.getTokenValue();
+        return entraAccessToken.bearer(request);
     }
 }

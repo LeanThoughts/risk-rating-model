@@ -3,7 +3,7 @@ spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     username: root
-    password: dn47gh3y
+    password: Marines1@
     maximum-pool-size: 40
     url: jdbc:mysql://localhost:3306/pfsriskmodel?createDatabaseIfNotExist=true&useUnicode=yes&characterEncoding=UTF-8&useSSL=false&autoReconnect=true&allowPublicKeyRetrieval=true
     validation-query: select 1
@@ -25,17 +25,8 @@ spring:
     mail-server-password: cfrdrwymlsqlfkpn
     mail-server-default-from: pfsriskmodel@gmail.com
     mail-server-use-tls: true
-security:
-  oauth2:
-    client:
-      client-id: pfs-client
-      client-secret: pfs-secret
-      access-token-uri: http://localhost:9999/auth/oauth/token
-      user-authorization-uri: http://localhost:9999/auth/oauth/authorize
-    resource:
-      userInfoUri: http://localhost:9999/auth/api/me
 lmsEnquiry:
-  baseUrl: http://localhost:8080/enquiry
+  baseUrl: http://localhost:9000/enquiry
 sap:
   postUrl: http://192.168.1.203:8000/sap/opu/odata/sap/ZPFS_RISK_MODEL_EVALUATION_SRV/RiskEvaluationSet?sap-client=300
   userName: sajeev

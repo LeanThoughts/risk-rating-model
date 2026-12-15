@@ -11,13 +11,11 @@ import com.pfs.riskmodel.service.ISAPRiskModelIntegrationService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import com.pfs.riskmodel.config.EntraAccessToken;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.oauth2.provider.OAuth2Authentication;
-import org.springframework.security.oauth2.provider.authentication.OAuth2AuthenticationDetails;
 import org.springframework.stereotype.Service;
 
 import javax.servlet.http.HttpServletRequest;
-import java.security.Principal;
 import java.util.List;
 
 
@@ -37,6 +35,9 @@ public class BatchReplicationService implements IBatchReplicationService {
 
     private final LMSEnquiryClient lmsEnquiryClient;
 
+    @Autowired
+    EntraAccessToken entraAccessToken;
+
 
     @Override
     public void replicationService(HttpServletRequest request, Integer loanNumberFrom, Integer loanNumberTo) {
@@ -50,7 +51,7 @@ public class BatchReplicationService implements IBatchReplicationService {
         if (loanNumberTo != null)
             resource.setLoanNumberTo(loanNumberTo);
         ResponseEntity<List<LoanApplicationResource>> resources =
-                lmsEnquiryClient.searchEnquiries(resource, getAuthorizationBearer(request.getUserPrincipal()));
+                lmsEnquiryClient.searchEnquiries(resource, entraAccessToken.bearer(request));
 
         List<LoanApplicationResource> loanApplicationResourceList = resources.getBody();
 
@@ -84,10 +85,6 @@ public class BatchReplicationService implements IBatchReplicationService {
 
     }
 
-    public String getAuthorizationBearer(Principal user) {
-        OAuth2AuthenticationDetails details = (OAuth2AuthenticationDetails) ((OAuth2Authentication) user).getDetails();
-        return "Bearer " + details.getTokenValue();
-    }
 }
 
 

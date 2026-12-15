@@ -24,15 +24,6 @@ spring:
     mail-server-password: Sapsap@123
     mail-server-default-from: pfsriskmodel@gmail.com
     mail-server-use-tls: true
-security:
-  oauth2:
-    client:
-      client-id: pfs-client
-      client-secret: pfs-secret
-      access-token-uri: http://localhost:9999/auth/oauth/token
-      user-authorization-uri: http://localhost:9999/auth/oauth/authorize
-    resource:
-      userInfoUri: http://localhost:9999/auth/api/me
 lmsEnquiry:
   baseUrl: http://localhost:8080/
   userName: sajeev

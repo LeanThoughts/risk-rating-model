@@ -3,6 +3,7 @@ spring:
     name: risk-rating-model
   profiles:
     active: localdev
+    include: entra-secret
   jackson:
     default-property-inclusion: always
   data:
@@ -11,3 +12,10 @@ spring:
 server:
   servlet:
     context-path: /risk
+app:
+  entra:
+    client-id: 102af103-0208-40fe-97db-4c18325eeca1
+    client-secret: ${ENTRA_CLIENT_SECRET:}
+    issuer-uri: https://sts.windows.net/b94a5e24-22c4-4af5-82eb-554731d35dbc/
+    redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+    logout-success-url: https://login.microsoftonline.com/b94a5e24-22c4-4af5-82eb-554731d35dbc/oauth2/v2.0/logout

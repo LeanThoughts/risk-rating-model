@@ -1,32 +1,44 @@
 package com.pfs.riskmodel.config;
 
-
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.boot.autoconfigure.security.oauth2.client.EnableOAuth2Sso;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Profile;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
 
-@Slf4j
 @Configuration
-
-
-
-
-@EnableOAuth2Sso
+@EnableWebSecurity
 public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 
+    @Value("${app.entra.logout-success-url}")
+    private String logoutSuccessUrl;
 
     @Override
     protected void configure(HttpSecurity http) throws Exception {
-
         http
-                .antMatcher("/**").authorizeRequests()
-                .antMatchers( "/api/riskEvaluationSummary/**","/api/riskModelPDF/**","/api/riskModel", "/login**", "/webjars/**", "/error**").permitAll()
+                .csrf().disable()
+                .headers().frameOptions().disable()
                 .and()
-                .authorizeRequests().anyRequest().authenticated()
+                .authorizeRequests()
+                .antMatchers(
+                        "/api/riskEvaluationSummary/**",
+                        "/api/riskModelPDF/**",
+                        "/api/riskModel",
+                        "/login/**",
+                        "/oauth2/**",
+                        "/webjars/**",
+                        "/error**").permitAll()
+                .anyRequest().authenticated()
                 .and()
-                .csrf().disable().headers().frameOptions().disable();
+                .oauth2Login()
+                .loginPage("/oauth2/authorization/azure")
+                .defaultSuccessUrl("/index.html", true)
+                .failureUrl("/error")
+                .and()
+                .logout()
+                .logoutSuccessUrl(logoutSuccessUrl)
+                .invalidateHttpSession(true)
+                .clearAuthentication(true)
+                .deleteCookies("JSESSIONID");
     }
 }

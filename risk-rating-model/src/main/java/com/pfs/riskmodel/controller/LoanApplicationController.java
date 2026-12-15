@@ -7,18 +7,16 @@ import com.pfs.riskmodel.domain.WorkflowAssignment;
 import com.pfs.riskmodel.repository.RiskPurposeRepository;
 import com.pfs.riskmodel.repository.WorkflowAssignmentRepository;
 import com.pfs.riskmodel.resource.*;
+import com.pfs.riskmodel.config.EntraAccessToken;
 import com.pfs.riskmodel.service.IWelcomeService;
 import com.pfs.riskmodel.service.IWorkflowAssignmentService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.oauth2.provider.OAuth2Authentication;
-import org.springframework.security.oauth2.provider.authentication.OAuth2AuthenticationDetails;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletRequest;
-import java.security.Principal;
 import java.util.Date;
 import java.util.List;
 
@@ -29,6 +27,8 @@ import java.util.List;
 public class LoanApplicationController {
 
     private final LMSEnquiryClient lmsEnquiryClient;
+
+    private final EntraAccessToken entraAccessToken;
 
     @Autowired
     private WorkflowAssignmentRepository workflowAssignmentRepository;
@@ -55,7 +55,7 @@ public class LoanApplicationController {
         if (loanNumberTo != null)
             resource.setLoanNumberTo(loanNumberTo);
         ResponseEntity<List<LoanApplicationResource>> resources =
-                lmsEnquiryClient.searchEnquiries(resource, getAuthorizationBearer(request.getUserPrincipal()));
+                lmsEnquiryClient.searchEnquiries(resource, entraAccessToken.bearer(request));
 
         // ResponseEntity<List<LoanApplicationResource>> resources = lmsEnquiryClient.searchEnquiries(resource,"Basic YWRtaW46YWRtaW4");
 
@@ -79,16 +79,11 @@ public class LoanApplicationController {
 
 
         ResponseEntity<LoanApplicationResource> loanAppication =
-                lmsEnquiryClient.updateProcessors(processorResource, getAuthorizationBearer(request.getUserPrincipal()));
+                lmsEnquiryClient.updateProcessors(processorResource, entraAccessToken.bearer(request));
 
 
 
 
         return ResponseEntity.ok(loanAppication.getBody());
-    }
-
-    public String getAuthorizationBearer(Principal user) {
-        OAuth2AuthenticationDetails details = (OAuth2AuthenticationDetails) ((OAuth2Authentication) user).getDetails();
-        return "Bearer " + details.getTokenValue();
     }
 }

@@ -10,6 +10,7 @@ import org.springframework.web.servlet.LocaleResolver;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
+import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import org.springframework.web.servlet.i18n.LocaleChangeInterceptor;
 import org.springframework.web.servlet.i18n.SessionLocaleResolver;
@@ -57,20 +58,32 @@ public class WebConfig implements WebMvcConfigurer{
       }
 
     @Override
-    public void addResourceHandlers(ResourceHandlerRegistry registry) {
+    public void addViewControllers(ViewControllerRegistry registry) {
+        registry.addViewController("/").setViewName("forward:/index.html");
+    }
 
-        registry.addResourceHandler("/**/*")
-                .addResourceLocations("classpath:/static/")
+    @Override
+    public void addResourceHandlers(ResourceHandlerRegistry registry) {
+        registry.addResourceHandler("/**")
+                .addResourceLocations(
+                        "classpath:/static/",
+                        "classpath:/static/risk-rating-model/")
                 .resourceChain(true)
                 .addResolver(new PathResourceResolver() {
-                                 @Override
-                                 protected Resource getResource(String resourcePath,
-                                                                Resource location) throws IOException {
-                                     Resource requestedResource = location.createRelative(resourcePath);
-                                     return requestedResource.exists() && requestedResource.isReadable() ? requestedResource
-                                             : new ClassPathResource("static/index.html");
-                                 }
-                             }
-                );
+                    @Override
+                    protected Resource getResource(String resourcePath, Resource location) throws IOException {
+                        Resource requestedResource = location.createRelative(resourcePath);
+                        if (requestedResource.exists() && requestedResource.isReadable()) {
+                            return requestedResource;
+                        }
+                        if (location.getURL().toString().contains("risk-rating-model")) {
+                            Resource index = new ClassPathResource("/static/risk-rating-model/index.html");
+                            if (index.exists()) {
+                                return index;
+                            }
+                        }
+                        return null;
+                    }
+                });
     }
 }

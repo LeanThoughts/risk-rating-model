@@ -2,13 +2,11 @@ package com.pfs.riskmodel.controller;
 
 import com.pfs.riskmodel.client.LMSEnquiryClient;
 import com.pfs.riskmodel.config.ApiController;
+import com.pfs.riskmodel.config.EntraAccessToken;
 import com.pfs.riskmodel.resource.SignupResource;
 import com.pfs.riskmodel.resource.User;
 import lombok.RequiredArgsConstructor;
-import org.springframework.context.annotation.Profile;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.oauth2.provider.OAuth2Authentication;
-import org.springframework.security.oauth2.provider.authentication.OAuth2AuthenticationDetails;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletRequest;
@@ -23,6 +21,8 @@ import java.util.Collection;
 public class UserController {
 
     private final LMSEnquiryClient lmsEnquiryClient;
+
+    private final EntraAccessToken entraAccessToken;
 
     private final HttpServletRequest request;
 
@@ -40,8 +40,6 @@ public class UserController {
     }
 
     private String getAuthorizationBearer() {
-        OAuth2AuthenticationDetails details = (OAuth2AuthenticationDetails) ((OAuth2Authentication)
-                request.getUserPrincipal()).getDetails();
-        return "Bearer " + details.getTokenValue();
+        return entraAccessToken.bearer(request);
     }
 }

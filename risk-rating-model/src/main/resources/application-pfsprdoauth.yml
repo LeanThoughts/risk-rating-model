@@ -26,15 +26,6 @@ spring:
     mail-server-default-from: portal.admin@pfs-ess.com
     mail-server-use-tls: true
     database-schema-update: true
-security:
-  oauth2:
-    client:
-      client-id: pfs-client
-      client-secret: pfs-secret
-      access-token-uri: https://enquiry.pfs-ess.com/auth/oauth/token
-      user-authorization-uri: https://enquiry.pfs-ess.com/auth/oauth/authorize
-    resource:
-      userInfoUri: https://enquiry.pfs-ess.com/auth/api/me
 lmsEnquiry:
   baseUrl: https://enquiry.pfs-ess.com/enquiry
 sap:
