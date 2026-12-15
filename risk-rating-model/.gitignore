@@ -1,5 +1,5 @@
 /target/
-src/main/resources/application-entra-secret.yml
+#src/main/resources/application-entra-secret.yml
 !.mvn/wrapper/maven-wrapper.jar
 
 .history
