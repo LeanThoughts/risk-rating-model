@@ -14,8 +14,15 @@ server:
     context-path: /risk
 app:
   entra:
+#   leanthoughts-entra
     client-id: 102af103-0208-40fe-97db-4c18325eeca1
     client-secret: ${ENTRA_CLIENT_SECRET:}
     issuer-uri: https://sts.windows.net/b94a5e24-22c4-4af5-82eb-554731d35dbc/
     redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
     logout-success-url: https://login.microsoftonline.com/b94a5e24-22c4-4af5-82eb-554731d35dbc/oauth2/v2.0/logout
+#   pfs-entra
+#   client-id: cb4a1715-c35b-496f-ae5b-32b7d68a0cf6
+#   client-secret: ${ENTRA_CLIENT_SECRET:}
+#   issuer-uri: https://sts.windows.net/4a160a20-e11d-4299-ac9a-1b40a7396f46/
+#   redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+#   logout-success-url: https://login.microsoftonline.com/4a160a20-e11d-4299-ac9a-1b40a7396f46/oauth2/v2.0/logout
