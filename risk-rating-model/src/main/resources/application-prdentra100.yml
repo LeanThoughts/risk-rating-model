@@ -1,0 +1,50 @@
+spring:
+  profiles: prdentra100
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: Pfsltd@12345@
+    maximum-pool-size: 40
+    url: jdbc:mysql://localhost:3306/pfsriskmodel?createDatabaseIfNotExist=true&useUnicode=yes&characterEncoding=UTF-8&useSSL=false&autoReconnect=true&allowPublicKeyRetrieval=true
+    validation-query: select 1
+    connection-test-query: select 1
+    test-while-idle: true
+    test-on-borrow: true
+    time-between-eviction-runs-millis: 60000
+    hikari:
+      connection-timeout: 60000
+      maximum-pool-size: 20
+  jpa:
+    database-platform: org.hibernate.dialect.MySQL57InnoDBDialect
+    generate-ddl: true
+
+  activiti:
+    mail-server-host: us2.smtp.mailhostbox.com
+    mail-server-port: 587
+    mail-server-user-name: portal.admin@pfs-ess.com
+    mail-server-password: Ess@hYYXIaN2#hYYXIaN2
+    mail-server-default-from: portal.admin@pfs-ess.com
+    mail-server-use-tls: true
+    database-schema-update: true
+lmsEnquiry:
+  baseUrl: https://lms.pfs-ess.com/enquiry
+sap:
+  postUrl: http://192.168.1.207:8000/sap/opu/odata/sap/ZPFS_RISK_MODEL_EVALUATION_SRV/RiskEvaluationSet?sap-client=500
+  userName: SAP_PFS_GW
+  password: Sapsap@4646
+server:
+  port: 8090
+app:
+  entra:
+#   leanthoughts-entra
+#    client-id: 102af103-0208-40fe-97db-4c18325eeca1
+#    client-secret: ${ENTRA_CLIENT_SECRET:}
+#    issuer-uri: https://sts.windows.net/b94a5e24-22c4-4af5-82eb-554731d35dbc/
+#    redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+#    logout-success-url: https://login.microsoftonline.com/b94a5e24-22c4-4af5-82eb-554731d35dbc/oauth2/v2.0/logout
+#   pfs-entra
+   client-id: cb4a1715-c35b-496f-ae5b-32b7d68a0cf6
+   client-secret: ${ENTRA_CLIENT_SECRET:}
+   issuer-uri: https://sts.windows.net/4a160a20-e11d-4299-ac9a-1b40a7396f46/
+   redirect-uri: "https://risk.pfs-ess.com/risk/login/oauth2/code/{registrationId}"
+   logout-success-url: https://login.microsoftonline.com/4a160a20-e11d-4299-ac9a-1b40a7396f46/oauth2/v2.0/logout
