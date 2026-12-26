@@ -34,13 +34,12 @@ sap:
   password: Sapsap@4646
 server:
   port: 8090
-  # Proxy terminates TLS. PublicHttpsRequestFilter presents the request as https
-  # because the proxy forwards over http and does not send X-Forwarded-Proto.
+  # Trust X-Forwarded-Proto and Host from the reverse proxy in front of lms.pfs-ess.com
   use-forward-headers: true
 app:
   entra:
     client-id: cb4a1715-c35b-496f-ae5b-32b7d68a0cf6
     client-secret: ${app.entra.pfs-client-secret:}
     issuer-uri: https://sts.windows.net/4a160a20-e11d-4299-ac9a-1b40a7396f46/
-    redirect-uri: "https://risk.pfs-ess.com/risk/login/oauth2/code/{registrationId}"
+    redirect-uri: "https://lms.pfs-ess.com/risk/login/oauth2/code/{registrationId}"
     logout-success-url: https://login.microsoftonline.com/4a160a20-e11d-4299-ac9a-1b40a7396f46/oauth2/v2.0/logout
