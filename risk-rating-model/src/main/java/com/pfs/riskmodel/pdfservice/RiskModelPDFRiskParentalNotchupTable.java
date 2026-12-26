@@ -5,7 +5,7 @@ import com.itextpdf.text.*;
 import com.itextpdf.text.pdf.PdfPCell;
 import com.itextpdf.text.pdf.PdfPTable;
 import com.pfs.riskmodel.domain.*;
-import org.springframework.core.io.FileSystemResource;
+import org.springframework.core.io.ClassPathResource;
 
 import java.io.InputStream;
 import java.nio.file.Path;
@@ -28,35 +28,12 @@ public class RiskModelPDFRiskParentalNotchupTable {
 
 
     private static Image getImg() throws Exception {
-
-        try {
-            InputStream imageStream = ClassLoader.getSystemResourceAsStream("images/Tick_Icon.png");
-            //System.out.println("IMAGE STREAM:" + imageStream);
-
-
-            Path path = Paths.get(ClassLoader.getSystemResource("images/Tick_Icon.png").toURI());
-            Image img = Image.getInstance(path.toAbsolutePath().toString());
-
-//
-//                Path path = Paths.get(ClassLoader.getSystemResource("images/pfs-logo.jpg").toURI());
-//                Image img = Image.getInstance(path.toAbsolutePath().toString());
-
-
-            img.scalePercent(50f);
-            img.setAlignment(Element.ALIGN_CENTER);
-            return img;
-
-        } catch (Exception ex) {
-
-            FileSystemResource logo = new FileSystemResource("/opt/risk-rating-model/risk-rating-model/src/main/resources/images/Tick_Icon.png");
-            Image image = Image.getInstance(ByteStreams.toByteArray(logo.getInputStream()));
+        ClassPathResource logo = new ClassPathResource("images/Tick_Icon.png");
+        try (InputStream inputStream = logo.getInputStream()) {
+            Image image = Image.getInstance(ByteStreams.toByteArray(inputStream));
             image.scalePercent(50f);
             image.setAlignment(Element.ALIGN_CENTER);
             return image;
-
-//                System.out.println("IMAGE TICK ICON NOT FOUND");
-//                System.out.println(ex.getMessage());
-//                return null;
         }
     }
 

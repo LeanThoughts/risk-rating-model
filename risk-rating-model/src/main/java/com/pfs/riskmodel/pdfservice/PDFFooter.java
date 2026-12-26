@@ -4,12 +4,10 @@ import com.google.common.io.ByteStreams;
 import com.itextpdf.text.*;
 import com.itextpdf.text.pdf.*;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.core.io.FileSystemResource;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.Resource;
 
-import java.net.URI;
-import java.nio.file.Path;
-import java.nio.file.Paths;
+import java.io.InputStream;
 import java.util.Date;
 import org.springframework.context.ResourceLoaderAware;
 import org.springframework.core.io.Resource;
@@ -43,39 +41,9 @@ class PDFFooter extends PdfPageEventHelper {
     private static Image getImage() throws Exception{
 
 
-        try {
-            Path path = Paths.get(ClassLoader.getSystemResource("images/pfs-logo.jpg").toURI());
-            System.out.println("ClassLoader.getSystemResource(\"images/pfs-logo.jpg\").toURI()    : " + ClassLoader.getSystemResource("images/pfs-logo.jpg").toURI());
-            System.out.println("LOG FILE PATH: " + path);
-
-
-        System.out.println("PDF HEADER -----------------------------------------------------------PATH ");
-        System.out.println("Path :  " + path.toString());
-        System.out.println("Path.AbsolutePath :  " + path.toAbsolutePath().toString());
-
-        Image img = Image.getInstance(path.toAbsolutePath().toString());
-        System.out.println("Image " + img);
-        return img;
-//
-//            if (img == null) {
-//
-//                Image image =  Image.getInstance("/opt/risk-rating-model/risk-rating-model/src/main/resources/images/pfs-logo.jpg");
-//                return image;
-//
-//            }else{
-//            return img;
-//            }
-
-        }
-        catch (NullPointerException ex ) {
-            System.out.println("Image Path Null Pointer Exception: " );
-
-            FileSystemResource logo = new FileSystemResource("/opt/risk-rating-model/risk-rating-model/src/main/resources/images/pfs-logo.jpg");
-            Image image = Image.getInstance(ByteStreams.toByteArray(logo.getInputStream()));
-            return image;
-
-//            Image image =  Image.getInstance("/opt/risk-rating-model/risk-rating-model/src/main/resources/images/pfs-logo.jpg");
-//            return image;
+        ClassPathResource logo = new ClassPathResource("images/pfs-logo.jpg");
+        try (InputStream inputStream = logo.getInputStream()) {
+            return Image.getInstance(ByteStreams.toByteArray(inputStream));
         }
 
         //return null;

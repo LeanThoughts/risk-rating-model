@@ -1,22 +1,23 @@
 package com.pfs.riskmodel.pdfservice;
 
+import java.io.InputStream;
+
+import org.springframework.core.io.ClassPathResource;
+
 import com.google.common.io.ByteStreams;
-import com.itextpdf.text.*;
+import com.itextpdf.text.BaseColor;
+import com.itextpdf.text.Document;
+import com.itextpdf.text.Element;
+import com.itextpdf.text.Font;
+import com.itextpdf.text.Image;
+import com.itextpdf.text.Phrase;
 import com.itextpdf.text.pdf.PdfPCell;
 import com.itextpdf.text.pdf.PdfPTable;
-import com.pfs.riskmodel.domain.*;
-import org.apache.commons.io.FileUtils;
-import org.apache.commons.io.IOUtils;
-import org.springframework.core.io.ClassPathResource;
-import org.springframework.core.io.FileSystemResource;
-
-import javax.imageio.ImageIO;
-import java.io.BufferedInputStream;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.InputStream;
-import java.nio.file.Path;
-import java.nio.file.Paths;
+import com.pfs.riskmodel.domain.RiskComponent;
+import com.pfs.riskmodel.domain.RiskFactor;
+import com.pfs.riskmodel.domain.RiskModelTemplate;
+import com.pfs.riskmodel.domain.RiskSubFactor;
+import com.pfs.riskmodel.domain.RiskSubFactorAttribute;
 
 /**
  * Created by sajeev on 03-Jan-19.
@@ -24,35 +25,12 @@ import java.nio.file.Paths;
 public class RiskModelPDFComponentTable {
 
         private static Image getImage() throws Exception {
-
-            try {
-                InputStream imageStream = ClassLoader.getSystemResourceAsStream("images/Tick_Icon.png");
-                //System.out.println("IMAGE STREAM:" + imageStream);
-
-
-                Path path = Paths.get(ClassLoader.getSystemResource("images/Tick_Icon.png").toURI());
-                Image img = Image.getInstance(path.toAbsolutePath().toString());
-
-//
-//                Path path = Paths.get(ClassLoader.getSystemResource("images/pfs-logo.jpg").toURI());
-//                Image img = Image.getInstance(path.toAbsolutePath().toString());
-
-
-                img.scalePercent(50f);
-                img.setAlignment(Element.ALIGN_CENTER);
-                return img;
-
-            } catch (Exception ex) {
-
-                FileSystemResource logo = new FileSystemResource("/opt/risk-rating-model/risk-rating-model/src/main/resources/images/Tick_Icon.png");
-                Image image = Image.getInstance(ByteStreams.toByteArray(logo.getInputStream()));
+            ClassPathResource logo = new ClassPathResource("images/Tick_Icon.png");
+            try (InputStream inputStream = logo.getInputStream()) {
+                Image image = Image.getInstance(ByteStreams.toByteArray(inputStream));
                 image.scalePercent(50f);
                 image.setAlignment(Element.ALIGN_CENTER);
                 return image;
-
-//                System.out.println("IMAGE TICK ICON NOT FOUND");
-//                System.out.println(ex.getMessage());
-//                return null;
             }
         }
 

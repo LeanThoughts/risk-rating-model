@@ -9,11 +9,9 @@ import com.pfs.riskmodel.domain.WorkflowAssignment;
 import com.pfs.riskmodel.resource.LoanApplicationResource;
 import com.pfs.riskmodel.resource.User;
 import org.activiti.engine.task.Task;
-import org.springframework.core.io.FileSystemResource;
+import org.springframework.core.io.ClassPathResource;
 
 import java.io.InputStream;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
 import java.util.Map;
@@ -24,45 +22,19 @@ import java.util.Map;
 public class RiskModelPDFHeaderTable {
 
     private static Image getTickImage() throws Exception {
-
-        try {
-            InputStream imageStream = ClassLoader.getSystemResourceAsStream("images/Tick_Icon.png");
-
-            Path path = Paths.get(ClassLoader.getSystemResource("images/Tick_Icon.png").toURI());
-            Image img = Image.getInstance(path.toAbsolutePath().toString());
-
-            img.scalePercent(50f);
-            img.setAlignment(Element.ALIGN_CENTER);
-            return img;
-
-        } catch (Exception ex) {
-
-            FileSystemResource logo = new FileSystemResource("/opt/risk-rating-model/risk-rating-model/src/main/resources/images/Tick_Icon.png");
-            Image image = Image.getInstance(ByteStreams.toByteArray(logo.getInputStream()));
-            image.scalePercent(50f);
-            image.setAlignment(Element.ALIGN_CENTER);
-            return image;
-        }
+        return loadClasspathImage("images/Tick_Icon.png", 50f);
     }
 
 
     private static Image getCrossImage() throws Exception {
+        return loadClasspathImage("images/cross_Icon.png", 20f);
+    }
 
-        try {
-            InputStream imageStream = ClassLoader.getSystemResourceAsStream("images/cross_Icon.png");
-
-            Path path = Paths.get(ClassLoader.getSystemResource("images/cross_Icon.png").toURI());
-            Image img = Image.getInstance(path.toAbsolutePath().toString());
-
-            img.scalePercent(20f);
-            img.setAlignment(Element.ALIGN_CENTER);
-            return img;
-
-        } catch (Exception ex) {
-
-            FileSystemResource logo = new FileSystemResource("/opt/risk-rating-model/risk-rating-model/src/main/resources/images/cross_Icon.png");
-            Image image = Image.getInstance(ByteStreams.toByteArray(logo.getInputStream()));
-            image.scalePercent(20f);
+    private static Image loadClasspathImage(String classpathLocation, float scalePercent) throws Exception {
+        ClassPathResource logo = new ClassPathResource(classpathLocation);
+        try (InputStream inputStream = logo.getInputStream()) {
+            Image image = Image.getInstance(ByteStreams.toByteArray(inputStream));
+            image.scalePercent(scalePercent);
             image.setAlignment(Element.ALIGN_CENTER);
             return image;
         }

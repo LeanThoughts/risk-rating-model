@@ -9,7 +9,6 @@ import com.pfs.riskmodel.service.modelvaluator.Utils;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.io.IOUtils;
 import org.springframework.core.io.ClassPathResource;
-import org.springframework.core.io.FileSystemResource;
 
 import javax.imageio.ImageIO;
 import java.io.BufferedInputStream;
@@ -28,35 +27,12 @@ import java.util.stream.Collectors;
 public class RiskModelPDFComponentTableDebugMode {
 
     private static Image getImage() throws Exception {
-
-        try {
-            InputStream imageStream = ClassLoader.getSystemResourceAsStream("images/Tick_Icon.png");
-            //System.out.println("IMAGE STREAM:" + imageStream);
-
-
-            Path path = Paths.get(ClassLoader.getSystemResource("images/Tick_Icon.png").toURI());
-            Image img = Image.getInstance(path.toAbsolutePath().toString());
-
-//
-//                Path path = Paths.get(ClassLoader.getSystemResource("images/pfs-logo.jpg").toURI());
-//                Image img = Image.getInstance(path.toAbsolutePath().toString());
-
-
-            img.scalePercent(50f);
-            img.setAlignment(Element.ALIGN_CENTER);
-            return img;
-
-        } catch (Exception ex) {
-
-            FileSystemResource logo = new FileSystemResource("/opt/risk-rating-model/risk-rating-model/src/main/resources/images/Tick_Icon.png");
-            Image image = Image.getInstance(ByteStreams.toByteArray(logo.getInputStream()));
+        ClassPathResource logo = new ClassPathResource("images/Tick_Icon.png");
+        try (InputStream inputStream = logo.getInputStream()) {
+            Image image = Image.getInstance(ByteStreams.toByteArray(inputStream));
             image.scalePercent(50f);
             image.setAlignment(Element.ALIGN_CENTER);
             return image;
-
-//                System.out.println("IMAGE TICK ICON NOT FOUND");
-//                System.out.println(ex.getMessage());
-//                return null;
         }
     }
 
